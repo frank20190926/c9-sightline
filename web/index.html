@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C9 Sightline · Pre-Match Tactical Dossier</title>
+<meta name="description" content="League-baseline tactical scouting dossier for VALORANT Game Changers. Aggregate 5 m cells only.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" data-hide="1" data-reveal="0">
+
+  <header class="masthead">
+    <div class="mast-row">
+      <div class="mast-id">
+        <h1 class="wordmark">C9 Sightline</h1>
+        <p class="edition">Pre-Match Tactical Dossier · Category 1 (VAL/GC)</p>
+      </div>
+      <nav id="brief-switch" class="tabs" aria-label="Choose brief"></nav>
+      <button id="btn-methodology" class="btn" type="button">Methodology &amp; Proof</button>
+    </div>
+  </header>
+
+  <div class="strip">
+    <div class="denoise">
+      <button id="toggle-hide-defaults" class="switch" type="button" role="switch" aria-checked="true">
+        <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+        <span class="switch-label">Hide League Defaults &amp; Routine Noise</span>
+      </button>
+      <span id="denoise-count" class="count" aria-live="polite"></span>
+    </div>
+    <div id="toggle-backtest" class="seg" role="group" aria-label="Backtest mode" hidden>
+      <button id="bt-pre" type="button" aria-pressed="true">Pre-Match Brief (Jul 19)</button>
+      <button id="bt-reveal" type="button" aria-pressed="false">Reveal Jul 20 Result</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <p id="load-note" class="load-note">Loading brief data…</p>
+
+    <section class="hero" id="hero" hidden>
+      <figure class="plate">
+        <div class="plate-row">
+          <div class="map-stage"><svg id="map" viewBox="-55 -55 1110 1110" role="img" aria-label="Original vector tactical map with cast-origin markers"></svg></div>
+          <div class="titleblock"><div id="titleblock" class="tb"></div></div>
+        </div>
+        <figcaption class="plate-cap">
+          <ul id="legend" class="legend"></ul>
+          <div id="inspector" class="inspector" aria-live="polite"></div>
+        </figcaption>
+      </figure>
+      <aside id="summary" class="lede"></aside>
+    </section>
+
+    <section class="dossier" id="cols" hidden>
+      <div class="main-col">
+        <section id="col-prep" class="sec"></section>
+        <section id="col-dont" class="sec"></section>
+      </div>
+      <aside class="rail">
+        <section id="algorithm-proof" class="block"></section>
+        <section id="rail-self" class="block"></section>
+        <section id="rail-sniper" class="block"></section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="foot-corpus" class="foot-corpus"></p>
+    <p>Built on GRID aggregate data under the Hackathon Data License. Only 5 m cell counts, league baselines and round denominators are published; no event-level records.</p>
+    <p>Map footprints are original vector drawings traced from walkable-occupancy aggregates. No third-party game artwork, no third-party requests.</p>
+  </footer>
+</div>
+
+<dialog id="method-dialog" aria-labelledby="method-title">
+  <form method="dialog" class="dlg-head">
+    <div>
+      <p class="kicker">Appendix</p>
+      <h2 id="method-title">Methodology &amp; Proof</h2>
+    </div>
+    <button class="btn" value="close">Close</button>
+  </form>
+  <div id="method-body" class="dlg-body"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
