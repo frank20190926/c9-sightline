@@ -2,7 +2,7 @@
 
 Submission for the JetBrains $1,000 Best AI-Powered Workflow Story bonus prize. The project is [C9 Sightline](README.md), hosted in a PyCharm Professional workspace with shared test configurations and agent rule files. The code was written in local AI coding sessions.
 
-This is a story about one wrong result and what the workflow did about it. Where I did not capture a screenshot during the build, there is a placeholder instead of a made-up one.
+This is a story about one wrong result and what the workflow did about it.
 
 ## Setup
 
@@ -14,9 +14,9 @@ The repository has three files that keep AI agents inside the rules, because the
 
 Agents never had raw event logs pasted into prompts. They wrote deterministic Python scripts that ran locally on my machine, and only aggregate metrics came back into prompts and into git.
 
-[Screenshot placeholder (to be captured in PyCharm): Project view with `.junie/guidelines.md` and the two shared run configurations visible]
+![PyCharm Professional workspace showing .junie/guidelines.md and the shared run configuration](docs/images/01_pycharm_workspace.png)
 
-[Screenshot placeholder (to be captured in PyCharm / Air): Air plugin view showing connected local CLI coding agents alongside `AGENTS.md`]
+![PyCharm Professional with the bundled Air plugin panel open on the project](docs/images/02_jetbrains_air.png)
 
 ## First version: a result that looked great
 
@@ -39,7 +39,9 @@ The fix was a change in what counts as a finding. A habit has to beat the league
 3. Original vector map generator from walkable occupancy, plus the compliance test as a hard gate.
 4. The static coach page that reads one JSON bundle.
 
-[Screenshot placeholder (to be captured after the fact): PyCharm editor and Run tool window executing `Run_All_Tests.xml` on `pipeline/baseline.py`]
+Running the shared configuration inside PyCharm 2026.3 caught a real setup bug: PyCharm's unittest runner failed with `Start directory is not importable` until I added `tests/__init__.py`. With that fix, all 30 local synthetic and compliance checks (47 test nodes in PyCharm's runner, 1 real-data class skipped without `STL_DATA_DIR`) pass in one click:
+
+![PyCharm Run tool window executing Run All Tests (Unit + Compliance) on pipeline/baseline.py](docs/images/03_pycharm_tests_pass.png)
 
 The backtest verifier gave the first honest evidence. For FlyQuest Red on Haven defense, frozen on 2026-07-19 and checked against the 2026-07-20 match, two habits held (11 of 12 rounds and 8 of 12) and one did not: a poison cloud used in 73% of earlier rounds, against a 5% league rate, was thrown in 0 of 12 rounds, moved about 25 m. I kept that miss in the demo. It showed the tool can say "adapted" instead of only confirming itself.
 
@@ -64,13 +66,13 @@ The first web page was a dark, neon-style template. It worked and looked like ev
 
 The light redesign went through repeated independent screenshot reviews by a fresh model session that had not worked on the page. Each failing round listed specific defects, which were fixed before the next round. The final round passed and locked in the light briefing layout.
 
-[Screenshot placeholder: old dark template, for the before side of a before/after]
+![Before: first dark neon dashboard template](docs/images/04_before_dark_template.png)
 
-[Screenshot placeholder: final light briefing page with "Hide League Defaults & Routine Noise" off]
+![After: light print-style brief with routine league noise still shown](docs/images/05_after_light_all_casts.png)
 
-[Screenshot placeholder: same page with "Hide League Defaults & Routine Noise" on, showing only the team's signature habits]
+![After: light print-style brief with Hide League Defaults & Routine Noise turned on](docs/images/06_after_light_denoised.png)
 
-[Screenshot placeholder: Haven backtest reveal showing 11/12, 8/12 and 0/12 adapted]
+![Haven pre-match backtest reveal showing 11/12, 8/12 and 0/12 adapted](docs/images/07_after_light_backtest_reveal.png)
 
 ## How the work was split
 
@@ -95,7 +97,7 @@ Worth repeating:
 I would change:
 
 - Run the league-baseline check on day one. The 71/71 card cost a full iteration.
-- Capture screenshots as I go. The placeholders above exist because I did not.
+- Test shared IDE run configurations inside the IDE on day one—`unittest discover` passed in a shell even while `tests/__init__.py` was missing for PyCharm's runner.
 
 ## Reproduce it
 
